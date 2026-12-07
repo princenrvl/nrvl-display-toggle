@@ -110,6 +110,18 @@ cd nrvl-display-toggle && ./scripts/build.sh --install
 
 To sign for distribution, set `SIGN_IDENTITY="Developer ID Application: …"` before running `build.sh`.
 
+## Status
+
+> [!IMPORTANT]
+> **Not notarized yet.** The app is signed only ad-hoc, not with an Apple Developer ID, and Apple hasn't notarized
+> it. That's why macOS blocks the first launch (see [Install](#install)). A Developer ID signed and notarized build
+> is planned. Until then you can check the download against the SHA-256 checksum on the release page, or
+> [build it yourself](#build-from-source).
+
+**Tested on:** a MacBook Pro (Apple M1 Pro) with the lid closed, running macOS 27, with two monitors: a
+**BenQ PD2730S** and a **Dell U2723QE**. Other monitors, more than two monitors, Intel Macs and older macOS
+versions should work but haven't been tried. If you try one, please open an issue and say whether it worked.
+
 ## Limits
 
 - Shortcuts are fixed at <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> + number. If another app already owns a
