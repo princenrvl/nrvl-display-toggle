@@ -211,7 +211,7 @@ What was checked on that setup in 1.1.0:
 | Brightness | Works on both monitors |
 | Volume | Works on the BenQ. The Dell has no built-in speakers and doesn't support mute |
 | Scenes | Works (power and brightness) |
-| Hand Off input switching | Not tried yet: it needs a second computer on the other input |
+| Hand Off input switching | **Not verified.** On the BenQ the input code of the second computer couldn't be found: it doesn't list its Thunderbolt and USB-C codes, and it kept reporting the Mac's input. If you get it working, please open an issue with your monitor and the code |
 | Moving windows back | Not tried yet: it needs Accessibility permission granted by hand |
 
 ## Limits
