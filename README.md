@@ -17,9 +17,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/menu.png" width="420" alt="The menu: each monitor with a checkmark when it is on and its keyboard shortcut">
+  <img src="docs/screenshots/menu.png" width="400" alt="The menu: each monitor with its shortcut, brightness and volume sliders for each monitor, Hand Off and Scenes submenus">
+</p>
+<p align="center">
+  <img src="docs/screenshots/hud.png" width="200" alt="The on-screen badge: DELL U2723QE, handed off">
   &nbsp;
-  <img src="docs/screenshots/hud.png" width="220" alt="The on-screen badge: DELL U2723QE, handed off">
+  <img src="docs/screenshots/hud-brightness.png" width="200" alt="The on-screen badge: BenQ PD2730S brightness with a level bar">
 </p>
 
 ---
@@ -36,9 +39,17 @@ the screens you're still using, the monitor stays powered for the KVM, and one m
 ## Features
 
 - **One-click toggle** for each external monitor, right from the menu bar. A checkmark shows which ones are on.
-- **Global keyboard shortcuts**: <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd> … <kbd>9</kbd>, numbered in
-  the menu and stable across reboots. No Accessibility permission needed.
-- **On-screen badge** confirms every switch, like the macOS volume badge, and is announced to VoiceOver.
+- **Hand Off**: one shortcut switches the monitor to your other computer's input *and* hands it off. No reaching
+  for the monitor's buttons. Bringing it back switches the input back when the monitor allows it.
+- **Brightness and volume from the keyboard**, sent to the monitor itself over DDC/CI (real backlight, not a
+  dimming filter). Sliders in the menu, mute, and keys that follow the monitor under your pointer.
+- **Scenes**: set several monitors in one go, for example "PC mode": hand off the Dell, dim the BenQ to 40%.
+- **Your own shortcuts** for every action, recorded in Settings. Sensible defaults, no Accessibility permission needed.
+- **Automation**: a `nrvl-display://` link and a command line for the Shortcuts app, Focus modes, Raycast, Alfred
+  and scripts.
+- **Windows go back where they were** when a monitor returns (optional; needs Accessibility permission).
+- **On-screen badge** confirms every switch and level change, like the macOS volume badge, and is announced to
+  VoiceOver.
 - **Live menu bar icon**: two screens when everything is on, one while a monitor is handed off.
 - **Turn All Monitors On** when you're back at the Mac.
 - **Can't lock you out**: it refuses to detach your last screen that's still on, and every monitor
@@ -46,13 +57,10 @@ the screens you're still using, the monitor stays powered for the KVM, and one m
 - **Launch at Login**, native and tiny: a single universal binary (about 500 KB), no Dock icon, no
   background services, no network access, no analytics.
 
-<p align="center">
-  <img src="docs/screenshots/menu-handed-off.png" width="420" alt="The menu with the Dell handed off: no checkmark, single-screen icon">
-</p>
 
 ## Install
 
-1. Download **`NRVL-Display-Toggle-1.0.0.dmg`** from the [latest release](https://github.com/princenrvl/nrvl-display-toggle/releases/latest).
+1. Download **`NRVL-Display-Toggle-1.1.0.dmg`** from the [latest release](https://github.com/princenrvl/nrvl-display-toggle/releases/latest).
 2. Open it and drag the app onto **Applications**.
 
    <img src="docs/screenshots/installer.png" width="560" alt="The installer window: drag the app onto Applications">
@@ -70,15 +78,61 @@ the screens you're still using, the monitor stays powered for the KVM, and one m
 
 ## Use
 
-| Do this | To |
-|---|---|
-| Click a monitor in the menu | Hand it off or bring it back |
-| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> + its number | Same, from any app |
-| **Turn All Monitors On** | Bring every monitor back at once |
-| **Launch at Login** | Start with your Mac |
+Default shortcuts (change any of them in **Settings › Shortcuts**):
 
-A typical switch: press the shortcut (the monitor goes dark for the Mac and your windows move over), then
-press the monitor's KVM button to show your other computer. Coming back is the same in reverse.
+| Shortcut | Does |
+|---|---|
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> + monitor number | Turn that monitor off for this Mac, or back on |
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd> + monitor number | Hand it off: switch to the other computer's input, then let go |
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> / <kbd>↓</kbd> | Brightness of the monitor under the pointer |
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>=</kbd> / <kbd>-</kbd> | Its speaker volume |
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> | Mute or unmute it |
+
+The menu also has brightness and volume sliders for each monitor, **Hand Off**, **Scenes**, **Turn All
+Monitors On**, **Settings** and **Launch at Login**.
+
+**Set up Hand Off once:** in **Settings › Monitors**, pick which input your other computer is plugged into.
+The first time you hand off, the app also learns which input this Mac is on, so it can switch back.
+
+**Scenes:** in **Settings › Scenes**, add a scene and choose for each monitor: leave it, on, off or hand off, plus an
+optional brightness. Run it from the menu, a shortcut or a link.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/settings-shortcuts.png" alt="Settings, Shortcuts tab: every action with its recorded shortcut"></td>
+    <td><img src="docs/screenshots/settings-scenes.png" alt="Settings, Scenes tab: PC mode hands off the Dell and sets the BenQ to 40%"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings-monitors.png" alt="Settings, Monitors tab: which input the other computer is on, per monitor"></td>
+    <td><img src="docs/screenshots/settings-general.png" alt="Settings, General tab: window restore and automation links"></td>
+  </tr>
+</table>
+
+## Automation
+
+Every action has a link, so the **Shortcuts** app (with **Open URLs**), Focus-mode automations, Raycast, Alfred
+and scripts can drive it:
+
+| Link | Does |
+|---|---|
+| `nrvl-display://toggle?monitor=dell` | Toggle a monitor (`on`, `off` and `handoff` work the same way) |
+| `nrvl-display://brightness?monitor=benq&value=60` | Set brightness to 60% |
+| `nrvl-display://volume?value=+10` | Raise the volume of the monitor under the pointer by 10% |
+| `nrvl-display://mute?monitor=dell` | Mute or unmute |
+| `nrvl-display://scene?name=PC%20mode` | Run a scene |
+| `nrvl-display://all-on` | Bring every monitor back |
+
+A monitor can be named by any unique part of its name. The same commands work from Terminal:
+
+```bash
+alias nrvl-display='"/Applications/NRVL Display Toggle.app/Contents/MacOS/DisplayToggle"'
+```
+
+```bash
+nrvl-display brightness dell 70
+```
+
+Other examples: `nrvl-display toggle benq`, `nrvl-display volume -10`, `nrvl-display scene PC mode`.
 
 ## How it works
 
@@ -87,8 +141,11 @@ you close a laptop lid. There's no public API for it, so the app uses the CoreGr
 internally (`CGSConfigureDisplayEnabled`), applied **for the current session only**. Nothing is stored in
 your display preferences, so logging out or restarting always restores every monitor.
 
-The whole app is one Swift file, [`Sources/DisplayToggle.swift`](Sources/DisplayToggle.swift), built on AppKit with no
-third-party dependencies.
+Brightness, volume and input use **DDC/CI**, the standard way a computer changes a monitor's own settings over
+the video cable. On Apple silicon the app sends these commands through macOS's private `IOAVService` calls.
+
+The app is a handful of Swift files in [`Sources/`](Sources), built with AppKit and SwiftUI and no third-party
+dependencies.
 
 ## Build from source
 
@@ -122,17 +179,36 @@ To sign for distribution, set `SIGN_IDENTITY="Developer ID Application: …"` be
 **BenQ PD2730S** and a **Dell U2723QE**. Other monitors, more than two monitors, Intel Macs and older macOS
 versions should work but haven't been tried. If you try one, please open an issue and say whether it worked.
 
+What was checked on that setup in 1.1.0:
+
+| Feature | Result |
+|---|---|
+| On/off, last-screen guard, menu, links, command line | Works on both monitors |
+| Brightness | Works on both monitors |
+| Volume | Works on the BenQ. The Dell has no built-in speakers and doesn't support mute |
+| Scenes | Works (power and brightness) |
+| Hand Off input switching | Not tried yet: it needs a second computer on the other input |
+| Moving windows back | Not tried yet: it needs Accessibility permission granted by hand |
+
 ## Limits
 
-- Shortcuts are fixed at <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> + number. If another app already owns a
-  combination, that shortcut won't work but the menu item still does.
+- If another app already owns a shortcut, that shortcut won't work; pick another in Settings. The menu item
+  still works.
 - The built-in MacBook screen isn't listed. With the lid closed it can't be turned on anyway.
-- It relies on a private macOS call. A future macOS update could change it. If that happens the app shows an
+- **Brightness, volume and Hand Off need DDC/CI.** Some monitors ship with it turned off (on Dell monitors:
+  **Menu › Others › DDC/CI › On**), and some docks and adapters block it. On/off works on any monitor.
+- **DDC/CI needs an Apple silicon Mac.** On Intel Macs, on/off and scenes work, but brightness, volume and
+  input switching don't.
+- Switching the input back when a handed-off monitor returns only works if the monitor listens to the Mac while
+  it shows another input. Many don't; then press the monitor's own input button.
+- Moving windows back needs Accessibility permission, which macOS ties to the exact app build. After updating
+  the app you may have to allow it again.
+- It relies on private macOS calls. A future macOS update could change them. If that happens the app shows an
   error, and nothing else breaks.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep it small: one file, no dependencies, and run
+Issues and pull requests are welcome. Please keep it small: no dependencies, and run
 `./scripts/build.sh` (it runs the self-test) before opening a pull request.
 
 ## License
