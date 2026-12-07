@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 — 2026-12-07
+
+- **Hand Off**: switch a monitor to the other computer's input over DDC/CI and hand it off in one step;
+  switching back is attempted when it returns.
+- **Brightness and volume** of external monitors over DDC/CI: menu sliders, mute, and shortcuts that follow
+  the monitor under the pointer.
+- **Scenes**: set power and brightness for several monitors at once.
+- **Custom shortcuts** for every action, recorded in the new Settings window.
+- **Automation**: `nrvl-display://` links and a command line for Shortcuts, Raycast, Alfred and scripts.
+- **Window restore** (optional): windows move back when their monitor returns.
+- Settings window (⌘,) with General, Monitors, Shortcuts and Scenes tabs.
+
 ## 1.0.0 — 2026-12-07
 
 First release.
