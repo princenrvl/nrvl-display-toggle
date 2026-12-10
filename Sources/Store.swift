@@ -73,6 +73,15 @@ struct Settings: Codable, Equatable {
     var restoreWindows = false
     /// Monitors (and "global") that already got their default shortcuts, so a shortcut the user cleared stays cleared.
     var seeded: Set<String> = []
+
+    mutating func forget(monitor key: String) {
+        shortcuts["toggle:\(key)"] = nil
+        shortcuts["handoff:\(key)"] = nil
+        otherInput[key] = nil
+        macInput[key] = nil
+        seeded.remove(key)
+        for index in scenes.indices { scenes[index].monitors[key] = nil }
+    }
 }
 
 let digitKeyCodes = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5, kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]

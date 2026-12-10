@@ -62,7 +62,7 @@ the screens you're still using, the monitor stays powered for the KVM, and one m
 
 Two versions are available, and both stay downloadable:
 
-| | **1.0.0 Simple** | **1.1.0 Advanced** (latest) |
+| | **1.0.0 Simple** | **1.1.1 Advanced** (latest) |
 |---|---|---|
 | Turn monitors off for this Mac and back on | ✓ | ✓ |
 | Shortcuts ⌃⌥⌘1–9, on-screen badge, Launch at Login | ✓ | ✓ |
@@ -73,7 +73,7 @@ Two versions are available, and both stay downloadable:
 | Move windows back when a monitor returns | | ✓ |
 | Talks to the monitor over the cable (DDC/CI) | Never | For brightness, volume and Hand Off |
 | Works on Intel Macs | Fully | On/off and scenes only |
-| Download | [1.0.0](https://github.com/princenrvl/nrvl-display-toggle/releases/tag/v1.0.0) | [1.1.0](https://github.com/princenrvl/nrvl-display-toggle/releases/tag/v1.1.0) |
+| Download | [1.0.0](https://github.com/princenrvl/nrvl-display-toggle/releases/tag/v1.0.0) | [1.1.1](https://github.com/princenrvl/nrvl-display-toggle/releases/tag/v1.1.1) |
 
 **Pick Simple** if you only want to free a monitor for your KVM with a keystroke and never touch its
 settings. It's the smallest, has the fewest moving parts, and works with any monitor.
@@ -84,7 +84,7 @@ The rest of this page describes Advanced.
 
 ## Install
 
-1. Download **`NRVL-Display-Toggle-1.1.0.dmg`** (or `1.0.0` for Simple) from [Releases](https://github.com/princenrvl/nrvl-display-toggle/releases).
+1. Download **`NRVL-Display-Toggle-1.1.1.dmg`** (or `1.0.0` for Simple) from [Releases](https://github.com/princenrvl/nrvl-display-toggle/releases).
 2. Open it and drag the app onto **Applications**.
 
    <img src="docs/screenshots/installer.png" width="560" alt="The installer window: drag the app onto Applications">

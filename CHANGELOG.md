@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-10
+
+- Fixed blank rows with their own shortcuts appearing in the menu: nameless placeholder screens from macOS are
+  now ignored, and any already saved are removed on launch.
+- Fixed the last-screen safety check counting those placeholders as real screens.
+- Closing Settings now frees its window, and the monitor list is saved only when it changes.
+
 ## 1.1.0 — 2026-12-07
 
 - **Hand Off**: switch a monitor to the other computer's input over DDC/CI and hand it off in one step;

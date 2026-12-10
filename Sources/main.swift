@@ -33,6 +33,8 @@ if arguments.first == "--self-test" {
     seedDefaultShortcuts(&settings, monitors: monitors + [Monitor(id: 3, name: "C", isOn: true)])
     precondition(settings.shortcuts["toggle:1"] == nil, "a cleared shortcut stays cleared")
     precondition(settings.shortcuts["toggle:3"]?.display == "⌃⌥⌘1", "a new monitor takes the first free digit")
+    settings.forget(monitor: "3")
+    precondition(!settings.shortcuts.keys.contains { $0.hasSuffix(":3") } && settings.shortcuts["toggle:2"] != nil, "forgetting one monitor keeps the others")
     print("self-test passed")
     exit(0)
 }
