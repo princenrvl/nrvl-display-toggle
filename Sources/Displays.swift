@@ -48,11 +48,11 @@ func setEnabled(_ id: CGDirectDisplayID, _ on: Bool) throws {
     }
 }
 
-/// Screens macOS is drawing on right now, built-in included.
+/// Screens macOS is drawing on right now, built-in included. Nameless ones are temporary macOS placeholders, not monitors.
 func activeScreens() -> [CGDirectDisplayID: String] {
     var result: [CGDirectDisplayID: String] = [:]
     for screen in NSScreen.screens {
-        if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID {
+        if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID, !screen.localizedName.isEmpty {
             result[id] = screen.localizedName
         }
     }

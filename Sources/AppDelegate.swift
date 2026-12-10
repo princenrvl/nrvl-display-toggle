@@ -5,7 +5,7 @@ import Combine
 import ServiceManagement
 import SwiftUI
 
-final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate {
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     let store = Store.shared
     let hud = HUD()
@@ -28,6 +28,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         statusItem.menu = menu
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
+        // Version 1.1.0 saved nameless placeholder screens as monitors; drop them and the shortcuts they took.
+        var settings = store.settings
+        for (id, name) in store.known where name.isEmpty { settings.forget(monitor: String(id)) }
+        store.settings = settings
+        store.known = store.known.filter { !$0.value.isEmpty }
         store.$settings.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerShortcuts() } }.store(in: &subscriptions)
         refresh()
     }
@@ -41,8 +46,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func refresh() {
         // The built-in screen is left alone: with the lid closed it cannot be turned on anyway.
         let external = activeScreens().filter { CGDisplayIsBuiltin($0.key) == 0 }
-        store.known = store.known.merging(external) { _, current in current }
-        store.monitors = orderedMonitors(active: external, known: store.known)
+        let known = store.known
+        let updated = known.merging(external) { _, current in current }
+        if updated != known { store.known = updated }
+        store.monitors = orderedMonitors(active: external, known: updated)
         // Assigned back only when something changed, so a refresh doesn't fire every settings observer.
         var seeded = store.settings
         seedDefaultShortcuts(&seeded, monitors: monitors)
@@ -485,11 +492,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             window.title = "NRVL Display Toggle Settings"
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
+            window.delegate = self
             settingsWindow = window
         }
         NSApp.activate()
         settingsWindow?.center()
         settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    /// Frees the Settings views, whose once-a-second permission check would otherwise run until quit.
+    func windowWillClose(_ notification: Notification) {
+        settingsWindow?.contentViewController = nil
+        settingsWindow = nil
     }
 
     @objc func showAbout() {
