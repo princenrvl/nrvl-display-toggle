@@ -47,6 +47,9 @@ tell application "Finder"
 end tell
 EOF
 
+# Finder notes the build folder, and with it your user name, in the window layout. Blank it at the same length.
+perl -0pi -e 's/\Q$ENV{USER}\E/"_" x length $ENV{USER}/ge' "$MOUNT/.DS_Store"
+
 sync
 hdiutil detach -quiet "$MOUNT"
 hdiutil convert -quiet "$RW" -format UDZO -imagekey zlib-level=9 -o "$DMG"
