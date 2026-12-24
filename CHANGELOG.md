@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — unreleased
+
+- **Updates**: the app checks GitHub for a new version, notifies you with what changed, and updates itself when you
+  click **Update Now**. Also in the menu: **Check for Updates…**
+- **Windows version** for Windows 10 and 11, with the same features: on/off, Hand Off, brightness and volume, scenes,
+  your own shortcuts, links and command line, window restore, and updates.
+- The About window links to [github.com/princenrvl](https://github.com/princenrvl).
+- A monitor sent to the other computer by Hand Off is remembered when the app restarts, so its input is still switched back.
+
 ## 1.1.1 — 2026-12-10
 
 - Fixed blank rows with their own shortcuts appearing in the menu: nameless placeholder screens from macOS are

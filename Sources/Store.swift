@@ -129,6 +129,13 @@ final class Store: ObservableObject {
         settings = data.flatMap { try? JSONDecoder().decode(Settings.self, from: $0) } ?? Settings()
     }
 
+    /// Monitors sent to the other computer by Hand Off, so bringing them back also switches the input back.
+    /// Saved because an update restarts the app while a monitor may be handed off.
+    var handedOff: Set<CGDirectDisplayID> {
+        get { Set((UserDefaults.standard.array(forKey: "handedOff") as? [Int] ?? []).compactMap(CGDirectDisplayID.init(exactly:))) }
+        set { UserDefaults.standard.set(newValue.map(Int.init), forKey: "handedOff") }
+    }
+
     /// A detached monitor has no NSScreen, so its ID and name are remembered here.
     var known: [CGDirectDisplayID: String] {
         get {

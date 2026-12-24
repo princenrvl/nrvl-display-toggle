@@ -10,9 +10,9 @@ APP="build/$NAME.app"
 rm -rf build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/AppIcon.iconset
 
-for arch in arm64 x86_64; do
-  swiftc -O -target $arch-apple-macos14 Sources/*.swift -o build/DisplayToggle-$arch
-done
+swiftc -O -target arm64-apple-macos14 Sources/*.swift -o build/DisplayToggle-arm64 &
+swiftc -O -target x86_64-apple-macos14 Sources/*.swift -o build/DisplayToggle-x86_64
+wait $!
 lipo -create build/DisplayToggle-arm64 build/DisplayToggle-x86_64 -output "$APP/Contents/MacOS/DisplayToggle"
 "$APP/Contents/MacOS/DisplayToggle" --self-test
 cp Resources/Info.plist "$APP/Contents/"

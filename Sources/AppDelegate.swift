@@ -12,8 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     let windows = WindowKeeper()
     lazy var hotkeys = Hotkeys { [weak self] action in self?.perform(action) }
     var lastPowerChange = Date.distantPast
-    /// Monitors sent to the other computer by Hand Off, so bringing them back also switches the input back.
-    var handedOff: Set<CGDirectDisplayID> = []
+    var updater: Updater!
     /// Last DDC readings: "display-control" → (current, max). Absent means unknown, not unsupported.
     var levels: [String: (current: Int, max: Int)] = [:]
     /// Displays that didn't answer DDC, so the menu skips their sliders.
@@ -35,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         store.known = store.known.filter { !$0.value.isEmpty }
         store.$settings.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerShortcuts() } }.store(in: &subscriptions)
         refresh()
+        updater = Updater(hud: hud, showAlert: { [weak self] in self?.showAlert($0, $1) })
     }
 
     @objc func screensChanged() {
@@ -128,7 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             return
         }
         hud.show(symbol: "display", title: monitor.name, subtitle: "Back on this Mac")
-        let wasHandedOff = handedOff.remove(monitor.id) != nil
+        let wasHandedOff = store.handedOff.remove(monitor.id) != nil
         whenActive(monitor.id) { [self] cameBack in
             guard cameBack else {
                 // An unplugged monitor stays listed as off; if it never comes back, drop it so the list stays honest.
@@ -184,7 +184,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
                     showAlert("Couldn't switch \(monitor.name)", "The monitor didn't accept the input change.")
                     return
                 }
-                handedOff.insert(monitor.id)
+                store.handedOff.insert(monitor.id)
                 let detail = "Switched to \(inputName(input))"
                 if activeScreens()[monitor.id] == nil {
                     hud.show(symbol: "arrow.left.arrow.right", title: monitor.name, subtitle: detail) // already gone: nothing left to detach
@@ -414,6 +414,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         let login = item("Launch at Login", #selector(toggleLaunchAtLogin))
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
+        menu.addItem(item(updater.available.map { "Update to \($0.version)…" } ?? "Check for Updates…", #selector(menuUpdate)))
         menu.addItem(item("About NRVL Display Toggle", #selector(showAbout)))
         menu.addItem(NSMenuItem(title: "Quit NRVL Display Toggle", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
@@ -473,6 +474,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     @objc func menuAllOn() { turnAllOn() }
 
+    @objc func menuUpdate() { updater.available == nil ? updater.check(asked: true) : updater.offer() }
+
     @objc func toggleLaunchAtLogin() {
         do {
             if SMAppService.mainApp.status == .enabled {
@@ -509,9 +512,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     @objc func showAbout() {
         let center = NSMutableParagraphStyle()
         center.alignment = .center
-        let credits = NSAttributedString(
-            string: "An NRVL Apps product\nCreated by NRVL in NRVL Labs",
-            attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor, .paragraphStyle: center])
+        let credits = NSMutableAttributedString(
+            string: "An NRVL Apps product\nCreated by NRVL in NRVL Labs\n",
+            attributes: [.foregroundColor: NSColor.secondaryLabelColor])
+        credits.append(NSAttributedString(string: "github.com/princenrvl", attributes: [.link: URL(string: "https://github.com/princenrvl")!]))
+        credits.addAttributes([.font: NSFont.systemFont(ofSize: 11), .paragraphStyle: center], range: NSRange(location: 0, length: credits.length))
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
     }

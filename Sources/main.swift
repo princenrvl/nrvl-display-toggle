@@ -35,6 +35,18 @@ if arguments.first == "--self-test" {
     precondition(settings.shortcuts["toggle:3"]?.display == "⌃⌥⌘1", "a new monitor takes the first free digit")
     settings.forget(monitor: "3")
     precondition(!settings.shortcuts.keys.contains { $0.hasSuffix(":3") } && settings.shortcuts["toggle:2"] != nil, "forgetting one monitor keeps the others")
+
+    let reply = Data("""
+    {"tag_name":"v1.10.0","html_url":"https://github.com/p","body":"- **New** things\\n\\n**Install:** steps","assets":[
+    {"name":"a.exe","digest":"sha256:00","browser_download_url":"https://github.com/a.exe"},
+    {"name":"a.dmg","digest":"sha256:ab","browser_download_url":"https://github.com/a.dmg"}]}
+    """.utf8)
+    let update = availableUpdate(in: reply, current: "1.9.0")
+    precondition(update?.version == "1.10.0" && update?.sha256 == "ab" && update?.download.lastPathComponent == "a.dmg", "1.10 is newer than 1.9, Mac download picked")
+    precondition(update.map { String(plain($0.notes).characters) } == "• New things", "notes stop before the install steps")
+    precondition(availableUpdate(in: reply, current: "1.10.0") == nil && availableUpdate(in: reply, current: "2.0") == nil, "never the same or an older version")
+    let windowsOnly = Data(String(decoding: reply, as: UTF8.self).replacingOccurrences(of: "a.dmg", with: "b.exe").utf8)
+    precondition(availableUpdate(in: windowsOnly, current: "1.0") == nil, "a release without a Mac download isn't offered")
     print("self-test passed")
     exit(0)
 }
