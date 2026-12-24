@@ -9,6 +9,7 @@ if arguments.first == "--self-test" {
     let list = orderedMonitors(active: [2: "DELL U2723QE"], known: [2: "old name", 1: "BenQ PD2730S", 3: "acer"])
     precondition(list.map(\.name) == ["acer", "BenQ PD2730S", "DELL U2723QE"], "sorted by name, current name wins")
     precondition(list.map(\.isOn) == [false, false, true], "only active monitors are on")
+    precondition(isMonitor(named: "DELL U2723QE") && !isMonitor(named: "") && !isMonitor(named: "Living Room (AirPlay)"), "placeholders and AirPlay ignored")
     precondition(findMonitor("dell", in: list)?.id == 2 && findMonitor("e", in: list) == nil, "unique partial names only")
 
     precondition(ddcReadRequest(0x10) == [0x82, 0x01, 0x10, 0x6E ^ 0x51 ^ 0x82 ^ 0x01 ^ 0x10], "read packet checksum")

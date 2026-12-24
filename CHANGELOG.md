@@ -7,6 +7,7 @@
 - **Windows version** for Windows 10 and 11, with the same features: on/off, Hand Off, brightness and volume, scenes,
   your own shortcuts, links and command line, window restore, and updates.
 - The About window links to [github.com/princenrvl](https://github.com/princenrvl).
+- AirPlay screens are no longer listed in the Mac menu. Any already saved are removed on launch, with their shortcuts.
 - A monitor sent to the other computer by Hand Off is remembered when the app restarts, so its input is still switched back.
 
 ## 1.1.1 — 2026-12-10

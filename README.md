@@ -267,6 +267,7 @@ What was checked on that setup:
 
 - If another app already owns a shortcut, that shortcut won't work; pick another in Settings. The menu item
   still works.
+- AirPlay screens aren't listed: they have no KVM or monitor controls. The last-screen check doesn't count them either.
 - The built-in MacBook screen isn't listed. With the lid closed it can't be turned on anyway.
 - **Brightness, volume and Hand Off need DDC/CI.** Some monitors ship with it turned off (on Dell monitors:
   **Menu › Others › DDC/CI › On**), and some docks and adapters block it. On/off works on any monitor.

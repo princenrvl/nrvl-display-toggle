@@ -48,11 +48,14 @@ func setEnabled(_ id: CGDirectDisplayID, _ on: Bool) throws {
     }
 }
 
-/// Screens macOS is drawing on right now, built-in included. Nameless ones are temporary macOS placeholders, not monitors.
+/// Nameless screens are temporary macOS placeholders, and AirPlay ones are TVs with no cable, KVM or DDC: neither is a monitor to hand off.
+func isMonitor(named name: String) -> Bool { !name.isEmpty && !name.hasSuffix("(AirPlay)") }
+
+/// Screens macOS is drawing on right now, built-in included.
 func activeScreens() -> [CGDirectDisplayID: String] {
     var result: [CGDirectDisplayID: String] = [:]
     for screen in NSScreen.screens {
-        if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID, !screen.localizedName.isEmpty {
+        if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID, isMonitor(named: screen.localizedName) {
             result[id] = screen.localizedName
         }
     }

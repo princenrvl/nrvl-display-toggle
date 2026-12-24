@@ -27,11 +27,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         menu.delegate = self
         statusItem.menu = menu
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
-        // Version 1.1.0 saved nameless placeholder screens as monitors; drop them and the shortcuts they took.
+        // Earlier versions saved placeholder and AirPlay screens as monitors; drop them and the shortcuts they took.
         var settings = store.settings
-        for (id, name) in store.known where name.isEmpty { settings.forget(monitor: String(id)) }
+        for (id, name) in store.known where !isMonitor(named: name) { settings.forget(monitor: String(id)) }
         store.settings = settings
-        store.known = store.known.filter { !$0.value.isEmpty }
+        store.known = store.known.filter { isMonitor(named: $0.value) }
         store.$settings.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.registerShortcuts() } }.store(in: &subscriptions)
         refresh()
         updater = Updater(hud: hud, showAlert: { [weak self] in self?.showAlert($0, $1) })
