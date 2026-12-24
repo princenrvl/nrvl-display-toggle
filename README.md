@@ -76,7 +76,7 @@ Two versions are available, and both stay downloadable:
 | Move windows back when a monitor returns | | ✓ |
 | Talks to the monitor over the cable (DDC/CI) | Never | For brightness, volume and Hand Off |
 | Tells you about new versions and updates itself | | ✓ |
-| Windows 10 and 11 | | ✓ |
+| Windows 10 and 11 | | Beta |
 | Works on Intel Macs | Fully | On/off and scenes only |
 | Download | [1.0.0](https://github.com/princenrvl/nrvl-display-toggle/releases/tag/v1.0.0) | [1.2.0](https://github.com/princenrvl/nrvl-display-toggle/releases/tag/v1.2.0) |
 
@@ -105,7 +105,7 @@ The rest of this page describes Advanced.
 > xattr -dr com.apple.quarantine "/Applications/NRVL Display Toggle.app"
 > ```
 
-## Install on Windows
+## Install on Windows (beta)
 
 Needs Windows 10 (version 1903 or later) or Windows 11. Nothing else to install.
 
@@ -244,7 +244,7 @@ To sign for distribution, set `SIGN_IDENTITY="Developer ID Application: …"` be
 > [build it yourself](#build-from-source).
 
 > [!WARNING]
-> **The Windows app is new and hasn't been tested on real monitors yet.** It was built on a Mac, where only its self-test
+> **The Windows app is a beta: it hasn't been tested on real monitors yet.** It was built on a Mac, where only its self-test
 > can run. If a monitor doesn't come back, press <kbd>Win</kbd><kbd>P</kbd> and choose **Extend**, or sign out.
 
 **Tested on:** a MacBook Pro (Apple M1 Pro) with the lid closed, running macOS 27, with two monitors: a
@@ -259,7 +259,7 @@ What was checked on that setup:
 | Brightness | Works on both monitors |
 | Volume | Works on the BenQ. The Dell has no built-in speakers and doesn't support mute |
 | Scenes | Works (power and brightness) |
-| Updating itself (1.2.0) | Works: a test copy found the release on GitHub, replaced itself and reopened |
+| Updating itself (1.2.0) | Works on the Mac: a test copy announced the new release, replaced itself and reopened |
 | Hand Off input switching | **Not verified.** On the BenQ the input code of the second computer couldn't be found: it doesn't list its Thunderbolt and USB-C codes, and it kept reporting the Mac's input. If you get it working, please open an issue with your monitor and the code |
 | Moving windows back | Not tried yet: it needs Accessibility permission granted by hand |
 

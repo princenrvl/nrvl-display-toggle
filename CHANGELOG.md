@@ -1,10 +1,10 @@
 # Changelog
 
-## 1.2.0 — unreleased
+## 1.2.0 — 2026-12-24
 
 - **Updates**: the app checks GitHub for a new version, notifies you with what changed, and updates itself when you
   click **Update Now**. Also in the menu: **Check for Updates…**
-- **Windows version** for Windows 10 and 11, with the same features: on/off, Hand Off, brightness and volume, scenes,
+- **Windows version (beta)** for Windows 10 and 11, not yet tested on real monitors, with the same features: on/off, Hand Off, brightness and volume, scenes,
   your own shortcuts, links and command line, window restore, and updates.
 - The About window links to [github.com/princenrvl](https://github.com/princenrvl).
 - AirPlay screens are no longer listed in the Mac menu. Any already saved are removed on launch, with their shortcuts.
